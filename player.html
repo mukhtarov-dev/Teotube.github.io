@@ -3,69 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <style>
-    body {
-      margin: 0;
-      padding: 12px;
-      background: #111;
-      color: #fff;
-      font-family: sans-serif;
-    }
-    .card {
-      margin-bottom: 18px;
-      background: #1d1d1d;
-      border-radius: 10px;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000;
       overflow: hidden;
     }
-    .title {
-      padding: 10px 12px;
-      font-size: 15px;
-    }
-    .frame-wrap {
-      position: relative;
+    .shorts {
       width: 100%;
-      padding-top: 56.25%;
+      height: 100dvh;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .shorts::-webkit-scrollbar { display: none; }
+    .slide {
+      width: 100%;
+      height: 100dvh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      background: #000;
+      position: relative;
     }
     iframe {
-      position: absolute;
-      inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
+      display: block;
     }
   </style>
 </head>
 <body>
-  <div id="feed"></div>
+  <div class="shorts" id="shorts"></div>
 
   <script>
-    const videos = [
-      { id: "2h7UtRdVaGU", title: "Видео 1" },
-      { id: "t28WQbR5bdk", title: "Видео 2" },
-      { id: "zxD7gWBwNxg", title: "Видео 3" },
-      { id: "dGbDcV6DmtM", title: "Видео 4" },
-      { id: "mgUw1YXLJIo", title: "Видео 5" }
+    // Вставляйте ID именно Shorts-роликов, у которых разрешено встраивание
+    const shortsIds = [
+      "2h7UtRdVaGU"
+      "t28WQbR5bdk",
+      "zxD7gWBwNxg",
+      "dGbDcV6DmtM",
+      "mgUw1YXLJIo"
     ];
 
-    const feed = document.getElementById("feed");
-    videos.forEach(v => {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <div class="title">${v.title}</div>
-        <div class="frame-wrap">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
+    const container = document.getElementById("shorts");
+    shortsIds.forEach(id => {
+      const slide = document.createElement("div");
+      slide.className = "slide";
+      slide.innerHTML = `
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0&modestbranding=1"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
       `;
-      feed.appendChild(card);
+      container.appendChild(slide);
     });
   </script>
 </body>
 </html>
-
