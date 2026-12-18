@@ -1,19 +1,71 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
-    html, body, iframe { margin: 0; padding: 0; width: 100%; height: 100%; border: 0; background: #000; }
+    body {
+      margin: 0;
+      padding: 12px;
+      background: #111;
+      color: #fff;
+      font-family: sans-serif;
+    }
+    .card {
+      margin-bottom: 18px;
+      background: #1d1d1d;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .title {
+      padding: 10px 12px;
+      font-size: 15px;
+    }
+    .frame-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+    }
+    iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
   </style>
 </head>
 <body>
-  <iframe
-    src="https://www.youtube.com/embed/"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-    allowfullscreen>
-  </iframe>
+  <div id="feed"></div>
+
+  <script>
+    const videos = [
+      { id: "2h7UtRdVaGU", title: "Видео 1" },
+      { id: "t28WQbR5bdk", title: "Видео 2" },
+      { id: "zxD7gWBwNxg", title: "Видео 3" },
+      { id: "dGbDcV6DmtM", title: "Видео 4" },
+      { id: "mgUw1YXLJIo", title: "Видео 5" }
+    ];
+
+    const feed = document.getElementById("feed");
+    videos.forEach(v => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="title">${v.title}</div>
+        <div class="frame-wrap">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      `;
+      feed.appendChild(card);
+    });
+  </script>
 </body>
 </html>
+
